@@ -1,0 +1,12 @@
+-- Игра устанавливается отдельно: doom.dapp + doom.wasm + собственный doom.wad.
+if dimo.keyboard then dimo.keyboard(false) end
+dimo.title('Doom — Dimobox Core')
+dimo.engine_load('doom.wasm')
+function draw(w,h,t)
+    dimo.engine_frame(t)
+    dimo.rect(0,h-24,w,24,0x182333)
+    dimo.text(6,h-20,'WASD/стрелки: ходить; F: огонь; пробел: дверь; Esc: меню',0xffffff)
+end
+function key(ascii,scan)
+    dimo.engine_key(ascii,scan)
+end

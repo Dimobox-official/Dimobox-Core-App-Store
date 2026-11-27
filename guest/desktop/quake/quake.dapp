@@ -1,0 +1,9 @@
+dimo.title('Quake 1 — Dimobox Core')
+if dimo.keyboard then dimo.keyboard(false) end
+dimo.engine_load('quake.wasm')
+function draw(w,h,t)
+    dimo.engine_frame(t)
+    dimo.rect(0,h-24,w,24,0x182333)
+    dimo.text(6,h-20,'WASD/стрелки: движение; F: огонь; пробел: прыжок; Esc: меню',0xffffff)
+end
+function key(ascii,scan) dimo.engine_key(ascii,scan) end

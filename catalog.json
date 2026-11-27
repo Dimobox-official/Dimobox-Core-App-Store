@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "doom-port",
+      "title": "Doom — порт для Dimobox Core",
+      "version": "0.1.0",
+      "description_ru": "Отдельный ISO движка Doom. Добавьте свой doom.wad. Пока без звука.",
+      "license": "GPL-2.0",
+      "type": "iso",
+      "entry": "Dimobox-Doom.iso",
+      "files": [
+        {
+          "name": "Dimobox-Doom.iso",
+          "size": 829440,
+          "sha256": "58270a88fa5c8f3a6455ee2ec310a3827ca978160ea41f45543aad60bc9317c3",
+          "url": "https://github.com/Dimobox-official/Dimobox-Core-App-Store/releases/download/ports-0.1.0/Dimobox-Doom.iso"
+        }
+      ]
+    },
+    {
+      "id": "quake-port",
+      "title": "Quake 1 — порт для Dimobox Core",
+      "version": "0.1.0",
+      "description_ru": "Отдельный ISO движка Quake. Добавьте свой id1/pak0.pak. Пока без звука.",
+      "license": "GPL-2.0",
+      "type": "iso",
+      "entry": "Dimobox-Quake.iso",
+      "files": [
+        {
+          "name": "Dimobox-Quake.iso",
+          "size": 849920,
+          "sha256": "76e7e16770ccbbf7fcca6155d920a7f330f4ae84b31e5d8e7b6c0dc7259f06d7",
+          "url": "https://github.com/Dimobox-official/Dimobox-Core-App-Store/releases/download/ports-0.1.0/Dimobox-Quake.iso"
+        }
+      ]
+    }
+  ]
+}

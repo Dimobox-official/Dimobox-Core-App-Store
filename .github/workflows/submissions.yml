@@ -1,0 +1,37 @@
+name: Проверка и публикация приложений
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: app-store-submissions
+  cancel-in-progress: false
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'submission') && (github.event.action != 'labeled' || github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Антивирус
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clamav
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+      - name: Проверить пакет и решение владельца
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          ACTOR: ${{ github.actor }}
+          OWNER: ${{ github.repository_owner }}
+        run: python3 tools/moderate.py

@@ -1,0 +1,36 @@
+name: Опубликовать приложение
+description: Отправить ZIP приложения на проверку
+title: "[Приложение] "
+labels: [submission]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Ссылка на ZIP
+      description: Публичная HTTPS-ссылка на ZIP с manifest.json в корне
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 архива
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание и права
+      description: Что делает приложение, кто автор, лицензия и откуда взяты материалы
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Подтверждения
+      options:
+        - label: У меня есть право распространять программу и включённые материалы
+          required: true
+        - label: Приложение не предназначено для кражи данных, вреда или обхода правил магазина
+          required: true
+        - label: Я согласен с ручной проверкой и возможным отказом в публикации
+          required: true
